@@ -3,17 +3,13 @@
 namespace App\Jobs;
 
 use App\Exceptions\ProfilePictureException;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
-use Storage;
+use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Storage;
 
 class DeleteProfilePicture implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Queueable;
 
     /**
      * Create a new job instance.
@@ -29,14 +25,12 @@ class DeleteProfilePicture implements ShouldQueue
 
     /**
      * Execute the job.
-     *
-     * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         $deleted = Storage::disk($this->disk ?: config('filesystems.default'))->delete($this->filePath);
 
-        if (!$deleted) {
+        if (! $deleted) {
             throw new ProfilePictureException('Error deleting file', 1);
         }
     }

@@ -2,21 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Fillable(['name', 'description', 'cost'])]
 class ServiceType extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'description', 'cost'];
-
     /**
      * Transaction relation
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function transaction(): HasMany
     {
@@ -25,11 +22,9 @@ class ServiceType extends Model
 
     /**
      * Get formatted number of cost
-     *
-     * @return string
      */
     public function getFormattedCost(): string
     {
-        return 'Rp ' . number_format($this->cost, 0, ',', '.');
+        return 'Rp '.number_format($this->cost, 0, ',', '.');
     }
 }

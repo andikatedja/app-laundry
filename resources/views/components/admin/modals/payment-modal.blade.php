@@ -1,6 +1,6 @@
-@if ($show)
-    @props(['serviceTypes', 'vouchers', 'totalPrice', 'show' => false])
+@props(['serviceTypes', 'vouchers', 'totalPrice', 'show' => false])
 
+@if ($show)
     <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -66,8 +66,4 @@
         </div>
     </div>
 
-    @push('js')
-        <script src="{{ asset('js/quantity-increment.js') }}"></script>
-        <script src="{{ asset('js/input-transaksi.js') }}"></script>
-    @endpush
 @endif

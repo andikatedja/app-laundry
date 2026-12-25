@@ -17,35 +17,31 @@ class TransactionSessionController extends Controller
 {
     /**
      * Method to add new transaction to session
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request): RedirectResponse
     {
         $inputData = $request->validate([
-            'item'      => ['required'],
-            'service'   => ['required'],
-            'category'  => ['required'],
-            'member-id' => [Rule::requiredIf(!$request->session()->has('memberIdTransaction'))],
-            'quantity'  => ['required'],
+            'item' => ['required'],
+            'service' => ['required'],
+            'category' => ['required'],
+            'member-id' => [Rule::requiredIf(! $request->session()->has('memberIdTransaction'))],
+            'quantity' => ['required'],
         ]);
 
         // Make sure input data member id is not empty
         $inputData['member-id'] = $inputData['member-id'] ?? $request->session()->get('memberIdTransaction');
 
-
         // Check if price list exist in database
-        if (!PriceList::where([
-            'item_id'     => $inputData['item'],
+        if (! PriceList::where([
+            'item_id' => $inputData['item'],
             'category_id' => $inputData['category'],
-            'service_id'  => $inputData['service'],
+            'service_id' => $inputData['service'],
         ])->exists()) {
             return redirect()->route('admin.transactions.create')->with('error', 'Harga tidak ditemukan!');
         }
 
         // Check if member exist
-        $memberNotExist = !User::where('id', $inputData['member-id'])->where('role', Role::Member)->exists();
+        $memberNotExist = ! User::where('id', $inputData['member-id'])->where('role', Role::Member)->exists();
 
         if ($memberNotExist) {
             return redirect()->route('admin.transactions.create')->with('error', 'Member tidak ditemukan!');
@@ -53,37 +49,37 @@ class TransactionSessionController extends Controller
 
         // Get price list's price from database
         $price = PriceList::where([
-            'item_id'     => $inputData['item'],
+            'item_id' => $inputData['item'],
             'category_id' => $inputData['category'],
-            'service_id'  => $inputData['service']
+            'service_id' => $inputData['service'],
         ])->firstOrFail()->price;
 
         // Calculate sub total
         $subTotal = $price * $inputData['quantity'];
 
         // Get item name, service name, and category name based on id
-        $itemName     = Item::where('id', $inputData['item'])->firstOrFail()->name;
-        $serviceName  = Service::where('id', $inputData['service'])->firstOrFail()->name;
+        $itemName = Item::where('id', $inputData['item'])->firstOrFail()->name;
+        $serviceName = Service::where('id', $inputData['service'])->firstOrFail()->name;
         $categoryName = Category::where('id', $inputData['category'])->firstOrFail()->name;
 
         // make new transaction row to store in session
-        $rowId = md5($inputData['member-id'] . serialize($inputData['item']) . serialize($inputData['service']) . serialize($inputData['category']));
+        $rowId = md5($inputData['member-id'].serialize($inputData['item']).serialize($inputData['service']).serialize($inputData['category']));
         $data = [
             $rowId => [
-                'itemId'       => $inputData['item'],
-                'itemName'     => $itemName,
-                'categoryId'   => $inputData['category'],
+                'itemId' => $inputData['item'],
+                'itemName' => $itemName,
+                'categoryId' => $inputData['category'],
                 'categoryName' => $categoryName,
-                'serviceId'    => $inputData['service'],
-                'serviceName'  => $serviceName,
-                'quantity'     => $inputData['quantity'],
-                'subTotal'     => $subTotal,
-                'rowId'        => $rowId
-            ]
+                'serviceId' => $inputData['service'],
+                'serviceName' => $serviceName,
+                'quantity' => $inputData['quantity'],
+                'subTotal' => $subTotal,
+                'rowId' => $rowId,
+            ],
         ];
 
         // Check if there is no transaction session, create new session
-        if (!$request->session()->has('transaction') && !$request->session()->has('memberIdTransaction')) {
+        if (! $request->session()->has('transaction') && ! $request->session()->has('memberIdTransaction')) {
             $request->session()->put('transaction', $data);
             $request->session()->put('memberIdTransaction', $inputData['member-id']);
         } else {
@@ -113,10 +109,6 @@ class TransactionSessionController extends Controller
 
     /**
      * Method for delete current transaction in session
-     *
-     * @param  string $rowId
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function destroy(string $rowId, Request $request): RedirectResponse
     {
@@ -127,6 +119,7 @@ class TransactionSessionController extends Controller
         if (blank($sessionTransaction)) {
             $request->session()->forget('transaction');
             $request->session()->forget('memberIdTransaction');
+
             return redirect()->route('admin.transactions.create');
         } else {
             $request->session()->put('transaction', $sessionTransaction);

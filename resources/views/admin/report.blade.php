@@ -62,7 +62,3 @@
         </div><!-- /.container-fluid -->
     </div>
 @endsection
-
-@section('scripts')
-    <script src="{{ asset('js/ajax.js') }}"></script>
-@endsection

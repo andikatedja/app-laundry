@@ -23,7 +23,7 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <h3>ID Transaksi: {{ $id }}</h3>
+                            <h3>ID Transaksi: {{ $transaction->id }}</h3>
                             <hr>
                             <table id="tbl-detail" class="table dataTable dt-responsive nowrap" style="width:100%">
                                 <thead class="thead-light">
@@ -38,26 +38,26 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($transactions as $transaction)
+                                    @foreach ($transaction->transaction_details as $detail)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $transaction->price_list->item->name }}</td>
-                                            <td>{{ $transaction->price_list->category->name }}</td>
-                                            <td>{{ $transaction->price_list->service->name }}</td>
-                                            <td>{{ $transaction->quantity }}</td>
-                                            <td>{{ $transaction->getFormattedPrice() }}</td>
-                                            <td>{{ $transaction->getFormattedSubTotal() }}</td>
+                                            <td>{{ $detail->price_list->item->name }}</td>
+                                            <td>{{ $detail->price_list->category->name }}</td>
+                                            <td>{{ $detail->price_list->service->name }}</td>
+                                            <td>{{ $detail->quantity }}</td>
+                                            <td>{{ $detail->getFormattedPrice() }}</td>
+                                            <td>{{ $detail->getFormattedSubTotal() }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
                             </table>
                             <hr>
-                            <h5>Tipe Servis: {{ $transactions[0]->transaction->service_type->name }}</h5>
-                            <h5>Biaya Servis: {{ $transactions[0]->transaction->getFormattedServiceCost() }}</h5>
-                            <h5>Potongan: {{ $transactions[0]->transaction->discount }}</h5>
+                            <h5>Tipe Servis: {{ $transaction->service_type->name }}</h5>
+                            <h5>Biaya Servis: {{ $transaction->getFormattedServiceCost() }}</h5>
+                            <h5>Potongan: {{ $transaction->discount }}</h5>
                             <hr>
-                            <h4>Total Biaya: {{ $transactions[0]->transaction->getFormattedTotal() }}</h4>
-                            <h4>Dibayar: {{ $transactions[0]->transaction->getFormattedPaymentAmount() }}</h4>
+                            <h4>Total Biaya: {{ $transaction->getFormattedTotal() }}</h4>
+                            <h4>Dibayar: {{ $transaction->getFormattedPaymentAmount() }}</h4>
                         </div>
                     </div>
                 </div>

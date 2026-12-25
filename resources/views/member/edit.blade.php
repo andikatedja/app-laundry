@@ -51,7 +51,7 @@
                                             <label for="foto_profil">Pilih Foto Profil</label>
                                             <div class="custom-file">
                                                 <input type="file" class="custom-file-input" id="foto_profil"
-                                                    name="image" onchange="previewImage();">
+                                                    name="image">
                                                 <label class="custom-file-label" for="foto_profil">Choose file</label>
                                             </div>
                                         </div>

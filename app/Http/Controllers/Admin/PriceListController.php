@@ -18,8 +18,6 @@ class PriceListController extends Controller
 {
     /**
      * Display price lists view
-     *
-     * @return \Illuminate\Contracts\View\View
      */
     public function index(): View
     {
@@ -53,9 +51,6 @@ class PriceListController extends Controller
 
     /**
      * Get price list price
-     *
-     * @param  \App\Models\PriceList $priceList
-     * @return \Illuminate\Http\JsonResponse
      */
     public function show(PriceList $priceList): JsonResponse
     {
@@ -64,30 +59,27 @@ class PriceListController extends Controller
 
     /**
      * Store new price list to database
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'price' => 'required'
+            'price' => 'required',
         ]);
 
         if (PriceList::where([
-            'item_id'     => $request->input('item'),
+            'item_id' => $request->input('item'),
             'category_id' => $request->input('category'),
-            'service_id'  => $request->input('service'),
+            'service_id' => $request->input('service'),
         ])->exists()) {
             return redirect()->route('admin.price-lists.index')
                 ->with('error', 'Harga tidak dapat ditambah karena sudah tersedia!');
         }
 
         $priceList = new PriceList([
-            'item_id'     => $request->input('item'),
+            'item_id' => $request->input('item'),
             'category_id' => $request->input('category'),
-            'service_id'  => $request->input('service'),
-            'price'       => $request->input('price'),
+            'service_id' => $request->input('service'),
+            'price' => $request->input('price'),
         ]);
         $priceList->save();
 
@@ -97,10 +89,6 @@ class PriceListController extends Controller
 
     /**
      * Change price list price
-     *
-     * @param  \App\Models\PriceList $priceList
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function update(PriceList $priceList, Request $request): RedirectResponse
     {

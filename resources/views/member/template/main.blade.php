@@ -13,7 +13,7 @@
     <!-- Theme style -->
     <link rel="stylesheet" href="{{ asset('vendor/adminlte/css/adminlte.min.css') }}">
     <!-- Custom styles for this template -->
-    <link href="{{ asset('css/dashboard.css') }}" rel="stylesheet">
+    @vite(['resources/css/dashboard.css', 'resources/js/app.js'])
     <!-- Google Font: Nunito -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
     @yield('css')
@@ -66,11 +66,8 @@
     <script src="{{ asset('vendor/bs-custom-file-input/bs-custom-file-input.min.js') }}"></script>
     <!-- AdminLTE App -->
     <script src="{{ asset('vendor/adminlte/js/adminlte.min.js') }}"></script>
-    <script src="{{ asset('js/myscript.js') }}"></script>
 
     @yield('scripts')
-
-    @push('js')
 
     </body>
 

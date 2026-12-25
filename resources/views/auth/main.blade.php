@@ -13,7 +13,7 @@
     <!-- Theme style -->
     <link rel="stylesheet" href="{{asset('vendor/adminlte/css/adminlte.min.css')}}">
     <!-- Custom styles for this template -->
-    <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+    @vite('resources/css/style.css')
     <!-- Google Font: Nunito -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
 </head>

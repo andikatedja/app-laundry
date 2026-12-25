@@ -11,9 +11,6 @@ class ItemController extends Controller
 {
     /**
      * Add new item to database
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request): RedirectResponse
     {
@@ -22,7 +19,7 @@ class ItemController extends Controller
         ]);
 
         $item = new Item([
-            'name' => ucfirst($request->input('item_name'))
+            'name' => ucfirst($request->input('item_name')),
         ]);
         $item->save();
 

@@ -3,10 +3,20 @@
 
 <head>
     <title>Laporan Transaksi</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
     <style>
+        body {
+            font-family: sans-serif;
+        }
 
+        header {
+            text-align: center;
+        }
+
+        footer {
+            color: #6c757d;
+            font-size: 0.875em;
+            text-align: right;
+        }
     </style>
 </head>
 

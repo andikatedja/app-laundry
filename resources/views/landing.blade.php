@@ -14,7 +14,7 @@
     <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
 
     <!-- Custom styles for this template -->
-    <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+    @vite('resources/css/style.css')
 
     <!-- Javascript -->
     <script defer src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>

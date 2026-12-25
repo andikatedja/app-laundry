@@ -4,6 +4,7 @@ namespace App\Models\Concerns;
 
 use App\Exceptions\ProfilePictureException;
 use App\Jobs\DeleteProfilePicture;
+use App\Models\Contracts\UploadedFilesInterface;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Filesystem\FilesystemAdapter;
@@ -14,14 +15,12 @@ trait ProfilePicture
 {
     /**
      * The "booted" method of the trait.
-     *
-     * @return void
      */
     public static function bootProfilePicture(): void
     {
         static::saving(
             /**
-             * @param \Illuminate\Database\Eloquent\Model<\App\Models\Contracts\UploadedFilesInterface> $model
+             * @param  Model<UploadedFilesInterface>  $model
              */
             function ($model) {
                 // Check if there is any changes in image attribute
@@ -30,7 +29,7 @@ trait ProfilePicture
                     // When updating, usually model has previous file
                     // Check if model has previous file
                     // If has previous file, then delete
-                    if ($model->hasPreviousFile() && !$model->isDefaultFileName()) {
+                    if ($model->hasPreviousFile() && ! $model->isDefaultFileName()) {
                         $model->deletePreviousFile();
                     }
 
@@ -47,7 +46,7 @@ trait ProfilePicture
 
         static::deleting(
             /**
-             * @param \Illuminate\Database\Eloquent\Model<\App\Models\Contracts\UploadedFilesInterface> $model
+             * @param  Model<UploadedFilesInterface>  $model
              */
             function ($model) {
                 $model->deletePreviousFile();
@@ -57,8 +56,6 @@ trait ProfilePicture
 
     /**
      * Return column name for storing file name
-     *
-     * @return string
      */
     public function fileColumn(): string
     {
@@ -67,9 +64,6 @@ trait ProfilePicture
 
     /**
      * Get hashed name from uploaded file
-     *
-     * @param UploadedFile $file
-     * @return string
      */
     public function getUploadedFilename(UploadedFile $file): string
     {
@@ -78,8 +72,6 @@ trait ProfilePicture
 
     /**
      * File path for storing and getting uploaded file
-     *
-     * @return string
      */
     public function getFilePath(): string
     {
@@ -88,8 +80,6 @@ trait ProfilePicture
 
     /**
      * Get storage name
-     *
-     * @return string
      */
     public function getStorageName(): string
     {
@@ -98,8 +88,6 @@ trait ProfilePicture
 
     /**
      * Get storage disk filesystem
-     *
-     * @return Filesystem|FilesystemAdapter
      */
     public function getFileStorage(): Filesystem|FilesystemAdapter
     {
@@ -108,8 +96,6 @@ trait ProfilePicture
 
     /**
      * Get error message for uploaded file
-     *
-     * @return string
      */
     public function getFailedMessage(): string
     {
@@ -118,38 +104,30 @@ trait ProfilePicture
 
     /**
      * Check if current model attribute has file
-     *
-     * @return boolean
      */
     public function hasFile(): bool
     {
-        return !blank($this->getAttribute($this->fileColumn()));
+        return ! blank($this->getAttribute($this->fileColumn()));
     }
 
     /**
      * Get the full file path
-     *
-     * @return string
      */
     public function getFullFilePath(): string
     {
-        return $this->getFilePath() . '/' . $this->getAttribute($this->fileColumn());
+        return $this->getFilePath().'/'.$this->getAttribute($this->fileColumn());
     }
 
     /**
      * Get previous file path
-     *
-     * @return string
      */
     public function getPreviousFilePath(): string
     {
-        return $this->getFilePath() . '/' . $this->getRawOriginal($this->fileColumn());
+        return $this->getFilePath().'/'.$this->getRawOriginal($this->fileColumn());
     }
 
     /**
      * The default file name
-     *
-     * @return string
      */
     public function getDefaultFileName(): string
     {
@@ -158,8 +136,6 @@ trait ProfilePicture
 
     /**
      * Check if model has default file name
-     *
-     * @return boolean
      */
     public function isDefaultFileName(): bool
     {
@@ -169,11 +145,9 @@ trait ProfilePicture
     /**
      * Save the file
      *
-     * @param UploadedFile $file
      *
-     * @return void
      *
-     * @throws \App\Exceptions\ProfilePictureException
+     * @throws ProfilePictureException
      */
     public function saveFile(UploadedFile $file): void
     {
@@ -187,7 +161,7 @@ trait ProfilePicture
             options: $this->getStorageName()
         );
 
-        if (!$uploaded) {
+        if (! $uploaded) {
             throw new ProfilePictureException($this->getFailedMessage(), 1);
         }
 
@@ -198,15 +172,12 @@ trait ProfilePicture
         );
     }
 
-
     /**
      * Mutator for getting file asset path
-     *
-     * @return string|null
      */
     public function getFileAsset(): ?string
     {
-        if (!$this->hasFile()) {
+        if (! $this->hasFile()) {
             return null;
         }
 
@@ -215,22 +186,18 @@ trait ProfilePicture
 
     /**
      * Check if previous original value is a file
-     *
-     * @return boolean
      */
     public function hasPreviousFile(): bool
     {
-        return !blank($this->getRawOriginal($this->fileColumn()));
+        return ! blank($this->getRawOriginal($this->fileColumn()));
     }
 
     /**
      * Delete previous file
-     *
-     * @return void
      */
     public function deletePreviousFile(): void
     {
-        if (!$this->hasPreviousFile()) {
+        if (! $this->hasPreviousFile()) {
             return;
         }
 
