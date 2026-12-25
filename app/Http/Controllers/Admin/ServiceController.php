@@ -11,9 +11,6 @@ class ServiceController extends Controller
 {
     /**
      * Add new service to database
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request): RedirectResponse
     {
@@ -22,7 +19,7 @@ class ServiceController extends Controller
         ]);
 
         $service = new Service([
-            'name' => ucfirst($request->input('service_name'))
+            'name' => ucfirst($request->input('service_name')),
         ]);
         $service->save();
 

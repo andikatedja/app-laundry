@@ -1,25 +1,23 @@
 {
+    "$schema": "https://www.schemastore.org/package.json",
     "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=24"
+    },
     "scripts": {
-        "dev": "npm run development",
-        "development": "cross-env NODE_ENV=development node_modules/webpack/bin/webpack.js --progress --hide-modules --config=node_modules/laravel-mix/setup/webpack.config.js",
-        "watch": "npm run development -- --watch",
-        "watch-poll": "npm run watch -- --watch-poll",
-        "hot": "cross-env NODE_ENV=development node_modules/webpack-dev-server/bin/webpack-dev-server.js --inline --hot --disable-host-check --config=node_modules/laravel-mix/setup/webpack.config.js",
-        "prod": "npm run production",
-        "production": "cross-env NODE_ENV=production node_modules/webpack/bin/webpack.js --no-progress --hide-modules --config=node_modules/laravel-mix/setup/webpack.config.js"
+        "build": "vite build",
+        "dev": "vite"
     },
     "devDependencies": {
-        "axios": "^0.21",
-        "cross-env": "^7.0.3",
-        "laravel-mix": "^6.0.25",
-        "lodash": "^4.17.21",
-        "resolve-url-loader": "^4.0.0",
-        "sass": "^1.32.8",
-        "sass-loader": "^10.1.1"
-    },
-    "dependencies": {
-        "is-svg": "^4.4.0",
-        "ssri": "^8.0.1"
+        "@fortawesome/fontawesome-free": "^7.3.1",
+        "@popperjs/core": "^2.11.8",
+        "admin-lte": "^4.10.5",
+        "bootstrap": "^5.3.9",
+        "concurrently": "^10.1.0",
+        "datatables.net-bs5": "^3.1.8",
+        "datatables.net-responsive-bs5": "^4.1.1",
+        "laravel-vite-plugin": "^3.2",
+        "vite": "^8.0.0"
     }
 }

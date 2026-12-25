@@ -13,14 +13,12 @@ class ComplaintSuggestionController extends Controller
 {
     /**
      * method to show complaint suggestion view
-     *
-     * @return \Illuminate\Contracts\View\View
      */
     public function index(): View
     {
         $user = Auth::user();
 
-        if (!$user) {
+        if (! $user) {
             abort(403);
         }
 
@@ -31,9 +29,6 @@ class ComplaintSuggestionController extends Controller
 
     /**
      * Method to process complaint suggestion
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request): RedirectResponse
     {
@@ -44,15 +39,15 @@ class ComplaintSuggestionController extends Controller
 
         $user = Auth::user();
 
-        if (!$user) {
+        if (! $user) {
             abort(403);
         }
 
         $complaintSuggestion = new ComplaintSuggestion([
-            'body'    => $request->input('body'),
-            'type'    => $request->input('type'),
+            'body' => $request->input('body'),
+            'type' => $request->input('type'),
             'user_id' => $user->id,
-            'reply'   => '',
+            'reply' => '',
         ]);
 
         $complaintSuggestion->save();

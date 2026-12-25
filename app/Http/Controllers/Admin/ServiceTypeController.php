@@ -12,9 +12,6 @@ class ServiceTypeController extends Controller
 {
     /**
      * Get service type data
-     *
-     * @param  \App\Models\ServiceType $serviceType
-     * @return \Illuminate\Http\JsonResponse
      */
     public function show(ServiceType $serviceType): JsonResponse
     {
@@ -23,10 +20,6 @@ class ServiceTypeController extends Controller
 
     /**
      * Update service type cost
-     *
-     * @param  \App\Models\ServiceType $serviceType
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function update(ServiceType $serviceType, Request $request): RedirectResponse
     {

@@ -15,8 +15,6 @@ class RegisterController extends Controller
 {
     /**
      * Method to show register view
-     *
-     * @return \Illuminate\Contracts\View\View
      */
     public function show(): View
     {
@@ -25,9 +23,6 @@ class RegisterController extends Controller
 
     /**
      * Method to register a new user
-     *
-     * @param  \App\Http\Requests\Auth\RegisterMemberRequest $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function register(RegisterMemberRequest $request): RedirectResponse
     {
@@ -37,11 +32,8 @@ class RegisterController extends Controller
             ->with('success', Lang::get('auth.register_success'));
     }
 
-
     /**
      * Method to show register admin view
-     *
-     * @return \Illuminate\Contracts\View\View
      */
     public function registerAdminView(): View
     {
@@ -50,14 +42,13 @@ class RegisterController extends Controller
 
     /**
      * Method to add new admin-level user
-     *
-     * @param  \App\Http\Requests\Auth\RegisterAdminRequest $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function registerAdmin(RegisterAdminRequest $request): RedirectResponse
     {
         // Check if secret key is the same
-        if ($request->input('secret') != env('REGISTER_ADMIN_SECRET_KEY', 'Secret123')) {
+        $secret = (string) config('auth.register_admin_secret');
+
+        if ($secret === '' || ! hash_equals($secret, (string) $request->input('secret'))) {
             return redirect()->route('register.admin')
                 ->with('error', 'Secret key salah.');
         }

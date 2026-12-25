@@ -10,15 +10,7 @@
 
     <title>{{ config('app.name', 'Laundry XYZ') }}</title>
 
-    <!-- Bootstrap core CSS -->
-    <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
-
-    <!-- Custom styles for this template -->
-    <link href="{{ asset('css/style.css') }}" rel="stylesheet">
-
-    <!-- Javascript -->
-    <script defer src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
-    <script defer src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    @vite(['resources/css/style.css', 'resources/js/site.js'])
 
     <!-- Font -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
@@ -31,16 +23,16 @@
     <nav class="navbar navbar-expand-sm navbar-dark bg-dark fixed-top">
         <div class="container">
             <a class="navbar-brand" href="">{{ config('app.name') }}</a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive"
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
                 aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav ml-auto">
-                    <li class="nav-item mr-sm-3 mb-2 mb-sm-0">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item me-sm-3 mb-2 mb-sm-0">
                         <div class="dropdown">
                             <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 @lang('landing.langtext')
                             </button>
                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">

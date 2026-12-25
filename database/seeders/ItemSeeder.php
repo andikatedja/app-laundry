@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Item;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class ItemSeeder extends Seeder
@@ -17,7 +16,7 @@ class ItemSeeder extends Seeder
     {
         Item::insert([
             ['name' => 'Baju', 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'Celana', 'created_at' => now(), 'updated_at' => now()]
+            ['name' => 'Celana', 'created_at' => now(), 'updated_at' => now()],
         ]);
     }
 }

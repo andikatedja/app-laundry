@@ -2,26 +2,23 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[Fillable([
+    'item_id',
+    'category_id',
+    'service_id',
+    'price',
+])]
 class PriceList extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'item_id',
-        'category_id',
-        'service_id',
-        'price',
-    ];
-
     /**
      * Item relation
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function item(): BelongsTo
     {
@@ -30,8 +27,6 @@ class PriceList extends Model
 
     /**
      * Category relation
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function category(): BelongsTo
     {
@@ -40,8 +35,6 @@ class PriceList extends Model
 
     /**
      * Service relation
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function service(): BelongsTo
     {
@@ -50,8 +43,6 @@ class PriceList extends Model
 
     /**
      * Transaction detail relation
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function transaction_detail(): BelongsTo
     {
@@ -60,11 +51,9 @@ class PriceList extends Model
 
     /**
      * Get formatted number of price
-     *
-     * @return string
      */
     public function getFormattedPrice(): string
     {
-        return 'Rp ' . number_format($this->price, 0, ',', '.');
+        return 'Rp '.number_format($this->price, 0, ',', '.');
     }
 }

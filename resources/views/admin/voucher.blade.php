@@ -1,14 +1,8 @@
 @extends('admin.template.main')
 
-@section('css')
-    <link href="{{ asset('vendor/datatables-bs4/css/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('vendor/datatables-responsive/css/responsive.bootstrap4.min.css') }}" rel="stylesheet">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-@endsection
-
 @section('main-content')
     <!-- Content Header (Page header) -->
-    <div class="content-header">
+    <div class="app-content-header">
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
@@ -18,39 +12,18 @@
         </div><!-- /.container-fluid -->
     </div>
     <!-- /.content-header -->
-    <div class="content">
+    <div class="app-content">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-12">
-                    @if (session('error'))
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            {{ session('error') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @elseif (session('warning'))
-                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                            {{ session('warning') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @elseif (session('success'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            {{ session('success') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @endif
+                    <x-alert />
                     <div class="card">
                         <div class="card-body">
-                            <button class="btn btn-primary mb-3" data-toggle="modal" data-target="#addVoucherModal">Tambah
+                            <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addVoucherModal">Tambah
                                 Voucher</button>
                             <h3>Daftar Voucher</h3>
-                            <table id="tbl-members" class="table dt-responsive nowrap" style="width: 100%">
-                                <thead class="thead-light">
+                            <table id="tbl-members" class="table datatable nowrap" style="width: 100%">
+                                <thead class="table-light">
                                     <tr>
                                         <th>No</th>
                                         <th>Nama Voucher</th>
@@ -95,17 +68,4 @@
 
 @section('modals')
     <x-admin.modals.add-voucher-modal />
-@endsection
-
-@section('scripts')
-    <script src="{{ asset('vendor/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('vendor/datatables-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('vendor/datatables-responsive/js/dataTables.responsive.min.js') }}"></script>
-    <script src="{{ asset('vendor/datatables-responsive/js/responsive.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('js/voucher-ajax.js') }}"></script>
-    <script type="text/javascript">
-        $(document).ready(function() {
-            $('#tbl-members').DataTable();
-        });
-    </script>
 @endsection

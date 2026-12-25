@@ -3,27 +3,21 @@
 namespace App\Http\Controllers\Member;
 
 use App\Http\Controllers\Controller;
-use App\Models\Transaction;
-use App\Models\User;
 use App\Models\UserVoucher;
 use App\Models\Voucher;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Contracts\View\View;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PointController extends Controller
 {
     /**
      * Method to show member points view
-     *
-     * @return \Illuminate\Contracts\View\View
      */
     public function index(): View
     {
         $user = Auth::user();
 
-        if (!$user) {
+        if (! $user) {
             abort(403);
         }
 

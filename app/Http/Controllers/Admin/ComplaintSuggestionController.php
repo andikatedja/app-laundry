@@ -13,33 +13,28 @@ class ComplaintSuggestionController extends Controller
 {
     /**
      * View complaint suggestion page
-     *
-     * @return \Illuminate\Contracts\View\View
      */
     public function index(): View
     {
         $user = Auth::user();
 
         $suggestions = ComplaintSuggestion::where([
-            'type'  => 1,
+            'type' => 1,
             'reply' => null,
         ])->get();
 
         $complaints = ComplaintSuggestion::where([
-            'type'  => 2,
+            'type' => 2,
             'reply' => null,
         ])->get();
 
-        $count = ComplaintSuggestion::where('reply', '')->count();
+        $count = $suggestions->count() + $complaints->count();
 
         return view('admin.complaint_suggestion', compact('user', 'suggestions', 'complaints', 'count'));
     }
 
     /**
      * Get complaint suggestion by id
-     *
-     * @param  \App\Models\ComplaintSuggestion $complaintSuggestion
-     * @return \Illuminate\Http\JsonResponse
      */
     public function show(ComplaintSuggestion $complaintSuggestion): JsonResponse
     {
@@ -48,10 +43,6 @@ class ComplaintSuggestionController extends Controller
 
     /**
      * Send complaint suggestion reply
-     *
-     * @param  \App\Models\ComplaintSuggestion $complaintSuggestion
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\JsonResponse
      */
     public function update(ComplaintSuggestion $complaintSuggestion, Request $request): JsonResponse
     {

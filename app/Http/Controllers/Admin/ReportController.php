@@ -4,20 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Transaction;
+use Barryvdh\DomPDF\Facade\Pdf;
 use DateTime;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
-use PDF;
 
 class ReportController extends Controller
 {
     /**
      * Show report page
-     *
-     * @return \Illuminate\Contracts\View\View
      */
     public function index(): View
     {
@@ -30,9 +28,6 @@ class ReportController extends Controller
 
     /**
      * Print report as pdf
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\Response
      */
     public function print(Request $request): Response
     {
@@ -50,7 +45,7 @@ class ReportController extends Controller
             ->whereYear('created_at', $yearInput)->sum('total');
         $transactionsCount = Transaction::whereMonth('created_at', $monthInput)
             ->whereYear('created_at', $yearInput)->count();
-        $pdf = PDF::loadview(
+        $pdf = Pdf::loadView(
             'admin.report_pdf',
             compact(
                 'monthInput',
@@ -65,9 +60,6 @@ class ReportController extends Controller
 
     /**
      * Get month by year report
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\JsonResponse
      */
     public function getMonth(Request $request): JsonResponse
     {

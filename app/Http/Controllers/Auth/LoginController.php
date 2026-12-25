@@ -2,20 +2,17 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Enums\Role;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Lang;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Lang;
 
 class LoginController extends Controller
 {
     /**
      * Method to show login view
-     *
-     * @return \Illuminate\Contracts\View\View
      */
     public function show(): View
     {
@@ -24,14 +21,11 @@ class LoginController extends Controller
 
     /**
      * Method to authenticate login
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function authenticate(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email'    => ['required', 'email'],
+            'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
 
@@ -42,17 +36,13 @@ class LoginController extends Controller
 
             $user = Auth::user();
 
-            if (!$user) {
+            if (! $user) {
                 return redirect()->route('login.show')
                     ->with('error', Lang::get('auth.error_email_password'))
                     ->withInput();
             }
 
-            if ($user->role == Role::Admin) {
-                return redirect()->route('admin.index');
-            } else {
-                return redirect()->route('member.index');
-            }
+            return redirect()->route($user->role->homeRoute());
         }
 
         return redirect()->route('login.show')
@@ -62,9 +52,6 @@ class LoginController extends Controller
 
     /**
      * Method to logout user from session
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function logout(Request $request): RedirectResponse
     {

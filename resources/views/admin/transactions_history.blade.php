@@ -1,15 +1,8 @@
 @extends('admin.template.main')
 
-@section('css')
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="base_url" content="{{ url('admin') }}">
-    <link href="{{ asset('vendor/datatables-bs4/css/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('vendor/datatables-responsive/css/responsive.bootstrap4.min.css') }}" rel="stylesheet">
-@endsection
-
 @section('main-content')
     <!-- Content Header (Page header) -->
-    <div class="content-header">
+    <div class="app-content-header">
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
@@ -19,19 +12,19 @@
         </div><!-- /.container-fluid -->
     </div>
     <!-- /.content-header -->
-    <div class="content">
+    <div class="app-content">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
                             <form action="" method="get">
-                                <div class="form-group row">
+                                <div class="mb-3 row">
                                     <label for="tahun" class="col-auto col-form-label">Tahun</label>
                                     <div class="col-auto">
-                                        <select class="form-control" id="tahun" name="year">
+                                        <select class="form-select" id="tahun" name="year">
                                             @foreach ($years as $year)
-                                                @if ($year->tahun == $currentYear)
+                                                @if ($year->Tahun == $currentYear)
                                                     <option value="{{ $year->Tahun }}" selected>{{ $year->Tahun }}
                                                     </option>
                                                 @else
@@ -42,7 +35,7 @@
                                     </div>
                                     <label for="bulan" class="col-auto col-form-label">Bulan</label>
                                     <div class="col-auto">
-                                        <select class="form-control" id="bulan" name="month">
+                                        <select class="form-select" id="bulan" name="month">
                                             @for ($i = 1; $i <= 12; $i++)
                                                 @if ($i == $currentMonth)
                                                     <option value="{{ $i }}" selected>
@@ -67,8 +60,8 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="mb-3">Transaksi Berjalan (Priority Service)</h4>
-                            <table id="tbl-transaksi-priority" class="table dt-responsive nowrap" style="width: 100%">
-                                <thead class="thead-light">
+                            <table id="tbl-transaksi-priority" class="table datatable nowrap" style="width: 100%">
+                                <thead class="table-light">
                                     <tr>
                                         <th>ID Transaksi</th>
                                         <th>Tanggal</th>
@@ -106,11 +99,11 @@
                                             <td>{{ $item->getFormattedServiceCost() }}</td>
                                             <td>{{ $item->getFormattedTotal() }}</td>
                                             <td>
-                                                <a href="#" class="badge badge-info btn-detail" data-toggle="modal"
-                                                    data-target="#transactionDetailModal"
+                                                <a href="#" class="badge text-bg-info btn-detail" data-bs-toggle="modal"
+                                                    data-bs-target="#transactionDetailModal"
                                                     data-id="{{ $item->id }}">Detail</a>
                                                 <a href="{{ route('admin.transactions.print.index', ['transaction' => $item->id]) }}"
-                                                    class="badge badge-primary" target="_blank">Cetak</a>
+                                                    class="badge text-bg-primary" target="_blank">Cetak</a>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -125,8 +118,8 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="mb-3">Transaksi Berjalan</h4>
-                            <table id="tbl-transaksi-belum" class="table dt-responsive nowrap" style="width: 100%">
-                                <thead class="thead-light">
+                            <table id="tbl-transaksi-belum" class="table datatable nowrap" style="width: 100%">
+                                <thead class="table-light">
                                     <tr>
                                         <th>ID Transaksi</th>
                                         <th>Tanggal</th>
@@ -164,11 +157,11 @@
                                             <td>{{ $item->getFormattedServiceCost() }}</td>
                                             <td>{{ $item->getFormattedTotal() }}</td>
                                             <td>
-                                                <a href="#" class="badge badge-info btn-detail" data-toggle="modal"
-                                                    data-target="#transactionDetailModal"
+                                                <a href="#" class="badge text-bg-info btn-detail" data-bs-toggle="modal"
+                                                    data-bs-target="#transactionDetailModal"
                                                     data-id="{{ $item->id }}">Detail</a>
                                                 <a href="{{ route('admin.transactions.print.index', ['transaction' => $item->id]) }}"
-                                                    class="badge badge-primary" target="_blank">Cetak</a>
+                                                    class="badge text-bg-primary" target="_blank">Cetak</a>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -183,8 +176,8 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="mb-3">Transaksi Selesai</h4>
-                            <table id="tbl-transaksi-selesai" class="table dt-responsive nowrap" style="width: 100%">
-                                <thead class="thead-light">
+                            <table id="tbl-transaksi-selesai" class="table datatable nowrap" style="width: 100%">
+                                <thead class="table-light">
                                     <tr>
                                         <th>ID Transaksi</th>
                                         <th>Tanggal</th>
@@ -222,11 +215,11 @@
                                             <td>{{ $item->getFormattedServiceCost() }}</td>
                                             <td>{{ $item->getFormattedTotal() }}</td>
                                             <td>
-                                                <a href="#" class="badge badge-info btn-detail" data-toggle="modal"
-                                                    data-target="#transactionDetailModal"
+                                                <a href="#" class="badge text-bg-info btn-detail" data-bs-toggle="modal"
+                                                    data-bs-target="#transactionDetailModal"
                                                     data-id="{{ $item->id }}">Detail</a>
                                                 <a href="{{ route('admin.transactions.print.index', ['transaction' => $item->id]) }}"
-                                                    class="badge badge-primary" target="_blank">Cetak</a>
+                                                    class="badge text-bg-primary" target="_blank">Cetak</a>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -242,19 +235,4 @@
 
 @section('modals')
     <x-admin.modals.transaction-detail-modal />
-@endsection
-
-@section('scripts')
-    <script src="{{ asset('vendor/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('vendor/datatables-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('vendor/datatables-responsive/js/dataTables.responsive.min.js') }}"></script>
-    <script src="{{ asset('vendor/datatables-responsive/js/responsive.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('js/ajax.js') }}"></script>
-    <script type="text/javascript">
-        $(document).ready(function() {
-            $('#tbl-transaksi-selesai').DataTable();
-            $('#tbl-transaksi-belum').DataTable();
-            $('#tbl-transaksi-priority').DataTable();
-        });
-    </script>
 @endsection

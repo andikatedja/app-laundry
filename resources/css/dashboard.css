@@ -1,0 +1,40 @@
+@import 'admin-lte/dist/css/adminlte.css';
+@import '@fortawesome/fontawesome-free/css/fontawesome.css';
+@import '@fortawesome/fontawesome-free/css/solid.css';
+@import 'datatables.net-bs5/css/dataTables.bootstrap5.css';
+@import 'datatables.net-responsive-bs5/css/responsive.bootstrap5.css';
+
+body {
+    font-family: 'Nunito', sans-serif;
+}
+
+.member-icon {
+    position: relative;
+    padding: 30px;
+    border-radius: 50%;
+    background-color: orange;
+}
+
+.member-content {
+    margin-left: 110px;
+}
+
+.member-name {
+    font-size: 24pt;
+}
+
+.img-fit {
+    object-fit: cover;
+}
+
+.app-content-header h1 {
+    font-size: 1.75rem;
+}
+
+.app-content .card {
+    margin-bottom: 1rem;
+}
+
+.small-box-footer {
+    text-decoration: none;
+}

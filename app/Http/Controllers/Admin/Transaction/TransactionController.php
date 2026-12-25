@@ -10,7 +10,6 @@ use App\Models\Service;
 use App\Models\ServiceType;
 use App\Models\Status;
 use App\Models\Transaction;
-use App\Models\TransactionDetail;
 use App\Models\User;
 use App\Models\UserVoucher;
 use Illuminate\Contracts\View\View;
@@ -24,9 +23,6 @@ class TransactionController extends Controller
 {
     /**
      * Display all transaction histories
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Contracts\View\View
      */
     public function index(Request $request): View
     {
@@ -39,20 +35,20 @@ class TransactionController extends Controller
             ->whereMonth('created_at', '=', $currentMonth)
             ->where('service_type_id', 1)
             ->where('finish_date', null)
-            ->orderBy('created_at', 'DESC')
+            ->orderBy('created_at', 'desc')
             ->get();
 
         $ongoingPriorityTransactions = Transaction::with('member')->whereYear('created_at', '=', $currentYear)
             ->whereMonth('created_at', '=', $currentMonth)
             ->where('service_type_id', 2)
             ->where('finish_date', null)
-            ->orderBy('created_at', 'DESC')
+            ->orderBy('created_at', 'desc')
             ->get();
 
         $finishedTransactions = Transaction::with('member')->whereYear('created_at', '=', $currentYear)
             ->whereMonth('created_at', '=', $currentMonth)
             ->where('finish_date', '!=', null)
-            ->orderBy('created_at', 'DESC')
+            ->orderBy('created_at', 'desc')
             ->get();
 
         $status = Status::all();
@@ -72,9 +68,6 @@ class TransactionController extends Controller
 
     /**
      * Function to show admin input transaction view
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Contracts\View\View
      */
     public function create(Request $request): View
     {
@@ -93,7 +86,7 @@ class TransactionController extends Controller
             // Get user's voucher
             $vouchers = UserVoucher::where([
                 'user_id' => $memberIdSessionTransaction,
-                'used'    => 0,
+                'used' => 0,
             ])->get();
 
             // Sum total price
@@ -126,65 +119,48 @@ class TransactionController extends Controller
 
     /**
      * Store transaction to database
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'payment-amount' => ['required', 'integer'],
+            'service-type' => ['required', 'integer', 'exists:service_types,id'],
+            'voucher' => ['nullable', 'integer'],
         ]);
 
-        DB::beginTransaction();
-
-        $memberId = $request->session()->get('memberIdTransaction');
         $user = Auth::user();
 
-        if (!$user) {
+        if (! $user) {
             abort(403);
         }
 
-        $adminId = $user->id;
+        $memberId = $request->session()->get('memberIdTransaction');
         $sessionTransaction = $request->session()->get('transaction');
 
-        // Hitung total harga
-        $totalPrice = 0;
-        foreach ($sessionTransaction as &$trs) {
-            $totalPrice += $trs['subTotal'];
+        if (blank($sessionTransaction)) {
+            return redirect()->route('admin.transactions.create')
+                ->with('error', 'Belum ada transaksi');
         }
+
+        // Hitung total harga
+        $totalPrice = array_sum(array_column($sessionTransaction, 'subTotal'));
+
+        // Cek apakah ada voucher yang digunakan
+        $userVoucher = null;
         $discount = 0;
-
-        //Cek apakah ada voucher yang digunakan
-        if ($request->input('voucher') != 0) {
-            // Ambil banyak potongan dari database
-
-            $userVoucher = UserVoucher::where('id', $request->input('voucher'))->firstOrFail();
-            if (!$userVoucher->voucher) {
-                abort(404);
-            }
+        if ($request->integer('voucher') !== 0) {
+            $userVoucher = UserVoucher::with('voucher')
+                ->where('user_id', $memberId)
+                ->where('used', 0)
+                ->findOrFail($request->integer('voucher'));
 
             $discount = $userVoucher->voucher->discount_value;
-
-            // Kurangi harga dengan potongan
-            $totalPrice -= $discount;
-            if ($totalPrice < 0) {
-                $totalPrice = 0;
-            }
-
-            // Ganti status used pada tabel users_vouchers
-            $userVoucher->used = 1;
-            $userVoucher->save();
+            $totalPrice = max(0, $totalPrice - $discount);
         }
 
-        // Cek apakah menggunakan service type non reguler
-        $cost = 0;
-        if ($request->input('service-type') != 0) {
-            $serviceTypeCost = ServiceType::where('id', $request->input('service-type'))->firstOrFail();
-            $cost = $serviceTypeCost->cost;
-            // Tambahkan harga dengan cost
-            $totalPrice += $cost;
-        }
+        // Tambahkan harga dengan biaya tipe servis
+        $cost = ServiceType::findOrFail($request->integer('service-type'))->cost;
+        $totalPrice += $cost;
 
         // Check if payment < total
         if ($request->input('payment-amount') < $totalPrice) {
@@ -192,44 +168,41 @@ class TransactionController extends Controller
                 ->with('error', 'Pembayaran kurang');
         }
 
-        $transaction = new Transaction([
-            'status_id'       => 1,
-            'member_id'       => $memberId,
-            'admin_id'        => $adminId,
-            'finish_date'     => null,
-            'discount'        => $discount,
-            'total'           => $totalPrice,
-            'service_type_id' => $request->input('service-type'),
-            'service_cost'    => $cost,
-            'payment_amount'  => $request->input('payment-amount'),
-        ]);
-        $transaction->save();
+        $transaction = DB::transaction(function () use ($request, $user, $memberId, $sessionTransaction, $userVoucher, $discount, $cost, $totalPrice) {
+            $userVoucher?->update(['used' => 1]);
 
-        foreach ($sessionTransaction as &$trs) {
-            $price = PriceList::where([
-                'item_id'     => $trs['itemId'],
-                'category_id' => $trs['categoryId'],
-                'service_id'  => $trs['serviceId'],
-            ])->firstOrFail();
-
-            $transaction_detail = new TransactionDetail([
-                'transaction_id' => $transaction->id,
-                'price_list_id'  => $price->id,
-                'quantity'       => $trs['quantity'],
-                'price'          => $price->price,
-                'sub_total'      => $trs['subTotal'],
+            $transaction = Transaction::create([
+                'status_id' => 1,
+                'member_id' => $memberId,
+                'admin_id' => $user->id,
+                'discount' => $discount,
+                'total' => $totalPrice,
+                'service_type_id' => $request->input('service-type'),
+                'service_cost' => $cost,
+                'payment_amount' => $request->input('payment-amount'),
             ]);
-            $transaction_detail->save();
-        }
 
-        $user = User::where('id', $memberId)->firstOrFail();
-        $user->point = $user->point + 1;
-        $user->save();
+            foreach ($sessionTransaction as $trs) {
+                $price = PriceList::where([
+                    'item_id' => $trs['itemId'],
+                    'category_id' => $trs['categoryId'],
+                    'service_id' => $trs['serviceId'],
+                ])->firstOrFail();
 
-        $request->session()->forget('transaction');
-        $request->session()->forget('memberIdTransaction');
+                $transaction->transaction_details()->create([
+                    'price_list_id' => $price->id,
+                    'quantity' => $trs['quantity'],
+                    'price' => $price->price,
+                    'sub_total' => $trs['subTotal'],
+                ]);
+            }
 
-        DB::commit();
+            User::where('id', $memberId)->firstOrFail()->increment('point');
+
+            return $transaction;
+        });
+
+        $request->session()->forget(['transaction', 'memberIdTransaction']);
 
         return redirect()->route('admin.transactions.create')
             ->with('success', 'Transaksi berhasil disimpan')
@@ -238,9 +211,6 @@ class TransactionController extends Controller
 
     /**
      * Return transaction data by id
-     *
-     * @param  \App\Models\Transaction $transaction
-     * @return \Illuminate\Http\JsonResponse
      */
     public function show(Transaction $transaction): JsonResponse
     {
@@ -258,10 +228,6 @@ class TransactionController extends Controller
 
     /**
      * Change transaction status
-     *
-     * @param  \App\Models\Transaction $transaction
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\JsonResponse
      */
     public function update(Transaction $transaction, Request $request): JsonResponse
     {
