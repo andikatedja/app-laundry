@@ -1,13 +1,8 @@
 @extends('admin.template.main')
 
-@section('css')
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="base_url" content="{{ url('admin') }}">
-@endsection
-
 @section('main-content')
     <!-- Content Header (Page header) -->
-    <div class="content-header">
+    <div class="app-content-header">
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
@@ -17,7 +12,7 @@
         </div><!-- /.container-fluid -->
     </div>
     <!-- /.content-header -->
-    <div class="content">
+    <div class="app-content">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-12">
@@ -27,10 +22,10 @@
                                 <div class="col-sm-5">
                                     <form action="{{ route('admin.reports.print') }}" method="post">
                                         @csrf
-                                        <div class="form-group row">
-                                            <label for="tahun" class="col-sm-4 col-form-label">Tahun</label>
+                                        <div class="mb-3 row">
+                                            <label for="report-year" class="col-sm-4 col-form-label">Tahun</label>
                                             <div class="col-sm-6">
-                                                <select class="form-control" id="tahun" name="year">
+                                                <select class="form-select" id="report-year" name="year">
                                                     <option value="0" selected="selected" disabled="true">-- Please
                                                         Select
                                                         --</option>
@@ -40,10 +35,10 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <div class="form-group row">
+                                        <div class="mb-3 row">
                                             <label for="bulan" class="col-sm-4 col-form-label">Bulan</label>
                                             <div class="col-sm-6">
-                                                <select class="form-control" id="bulan" name="month">
+                                                <select class="form-select" id="bulan" name="month">
                                                     <option value="0" selected="selected" disabled="true">-- Select
                                                         Year
                                                         First --</option>

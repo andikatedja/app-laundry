@@ -1,15 +1,16 @@
-// jQuery ($) and Ziggy (route) are globals from classic scripts in the layouts,
-// which always run before this module.
-$.ajaxSetup({
-    headers: {
-        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-    },
-});
-
-import "./complaint-suggestions";
-import "./payment";
-import "./price-lists";
+import "./site";
+import { initialize } from "admin-lte";
+import DataTable from "datatables.net-bs5";
+import "datatables.net-responsive-bs5";
 import "./profile";
-import "./quantity";
-import "./transactions";
-import "./vouchers";
+import "./admin/complaint-suggestions";
+import "./admin/payment";
+import "./admin/price-lists";
+import "./admin/quantity";
+import "./admin/transactions";
+import "./admin/vouchers";
+
+initialize();
+
+// Per-table options come from data-* attributes, e.g. data-paging="false".
+new DataTable(".datatable", { responsive: true });

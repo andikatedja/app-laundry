@@ -2,7 +2,7 @@
 
 @section('main-content')
     <!-- Content Header (Page header) -->
-    <div class="content-header">
+    <div class="app-content-header">
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
@@ -12,32 +12,11 @@
         </div><!-- /.container-fluid -->
     </div>
     <!-- /.content-header -->
-    <div class="content">
+    <div class="app-content">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-12">
-                    @if (session('error'))
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            {{ session('error') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @elseif (session('warning'))
-                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                            {{ session('warning') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @elseif (session('success'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            {{ session('success') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @endif
+                    <x-alert />
                     <div class="card">
                         <div class="card-body">
                             <form action="" method="POST" enctype="multipart/form-data">
@@ -45,15 +24,11 @@
                                 @method('patch')
                                 <div class="row">
                                     <div class="col-md-4 text-center">
-                                        <img id="profil_preview" class="img-fit img-circle" width="200" height="200"
+                                        <img id="profil_preview" class="img-fit rounded-circle" width="200" height="200"
                                             src="{{ $user->getFileAsset() }}" alt="Foto Profil">
-                                        <div class="form-group mt-3">
-                                            <label for="foto_profil">Pilih Foto Profil</label>
-                                            <div class="custom-file">
-                                                <input type="file" class="custom-file-input" id="foto_profil"
-                                                    name="image">
-                                                <label class="custom-file-label" for="foto_profil">Choose file</label>
-                                            </div>
+                                        <div class="mb-3 mt-3">
+                                            <label for="foto_profil" class="form-label">Pilih Foto Profil</label>
+                                            <input type="file" class="form-control" accept="image/*" id="foto_profil" name="image">
                                         </div>
                                         <a href="{{ url('profile/resetfoto') }}"
                                             onclick="return confirm('Apakah anda yakin ingin reset foto profil?')"
@@ -62,13 +37,13 @@
                                     <div class="col-md-1">
                                     </div>
                                     <div class="col-md-7">
-                                        <div class="form-group">
-                                            <label for="email">Email</label>
+                                        <div class="mb-3">
+                                            <label for="email" class="form-label">Email</label>
                                             <input type="email" class="form-control" id="email"
                                                 value="{{ session('login') }}" disabled>
                                         </div>
-                                        <div class="form-group">
-                                            <label for="name">@lang('auth.name_label')</label>
+                                        <div class="mb-3">
+                                            <label for="name" class="form-label">@lang('auth.name_label')</label>
                                             <input type="text" class="form-control @error('name') is-invalid @enderror"
                                                 id="name" name="name" placeholder="@lang('auth.name_placeholder')"
                                                 value="{{ $user->name }}" required>
@@ -78,9 +53,9 @@
                                                 </div>
                                             @enderror
                                         </div>
-                                        <div class="form-group">
-                                            <label for="jenis_kelamin">Jenis Kelamin</label>
-                                            <select class="form-control" id="jenis_kelamin" name="jenis_kelamin" required>
+                                        <div class="mb-3">
+                                            <label for="jenis_kelamin" class="form-label">Jenis Kelamin</label>
+                                            <select class="form-select" id="jenis_kelamin" name="jenis_kelamin" required>
                                                 @if ($user->gender == 'L')
                                                     <option value="L" selected>Laki - Laki</>
                                                     <option value="P">Perempuan</option>
@@ -94,8 +69,8 @@
                                                 @endif
                                             </select>
                                         </div>
-                                        <div class="form-group">
-                                            <label for="alamat">Alamat</label>
+                                        <div class="mb-3">
+                                            <label for="alamat" class="form-label">Alamat</label>
                                             <input type="text" class="form-control @error('alamat') is-invalid @enderror"
                                                 id="alamat" name="alamat" placeholder="Masukkan alamat anda"
                                                 value="{{ $user->address }}" required>
@@ -105,8 +80,8 @@
                                                 </div>
                                             @enderror
                                         </div>
-                                        <div class="form-group">
-                                            <label for="telp">No Telp</label>
+                                        <div class="mb-3">
+                                            <label for="telp" class="form-label">No Telp</label>
                                             <input type="text" class="form-control @error('telp') is-invalid @enderror"
                                                 id="telp" name="telp" placeholder="Masukkan no telp"
                                                 value="{{ $user->phone_number }}" required>
@@ -131,8 +106,8 @@
                             <form action="{{ url('profile/password') }}" method="POST">
                                 @csrf
                                 @method('patch')
-                                <div class="form-group">
-                                    <label for="current-password">Kata Sandi Sekarang</label>
+                                <div class="mb-3">
+                                    <label for="current-password" class="form-label">Kata Sandi Sekarang</label>
                                     <input type="password" class="form-control @error('password') is-invalid @enderror"
                                         id="current-password" name="current-password"
                                         placeholder="Masukkan kata sandi sekarang" required autocomplete="off">
@@ -142,8 +117,8 @@
                                         </div>
                                     @enderror
                                 </div>
-                                <div class="form-group">
-                                    <label for="password">Kata Sandi Baru</label>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Kata Sandi Baru</label>
                                     <input type="password" class="form-control @error('password') is-invalid @enderror"
                                         id="password" name="password" placeholder="@lang('auth.password_placeholder')" required>
                                     @error('password')
@@ -152,8 +127,8 @@
                                         </div>
                                     @enderror
                                 </div>
-                                <div class="form-group">
-                                    <label for="password2">Konfirmasi Kata Sandi Baru</label>
+                                <div class="mb-3">
+                                    <label for="password2" class="form-label">Konfirmasi Kata Sandi Baru</label>
                                     <input type="password" class="form-control @error('password') is-invalid @enderror"
                                         id="password2" name="password_confirmation" placeholder="@lang('auth.confirm_password_placeholder')"
                                         required>
@@ -172,12 +147,4 @@
             <!-- /.row -->
         </div><!-- /.container-fluid -->
     </div>
-@endsection
-
-@section('scripts')
-    <script type="text/javascript">
-        $(document).ready(function() {
-            bsCustomFileInput.init();
-        });
-    </script>
 @endsection

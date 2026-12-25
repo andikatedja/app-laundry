@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Cetak Transaksi</title>
-    <link rel="stylesheet" href="{{ asset('vendor/adminlte/css/adminlte.min.css') }}">
+    @vite('resources/css/dashboard.css')
 </head>
 
 <body>
@@ -22,7 +22,7 @@
             <div class="col-6">
                 <p>No Transaksi: {{ $transaction->id }}</p>
             </div>
-            <div class="col-6 text-right">
+            <div class="col-6 text-end">
                 <p>{{ date('d F Y', strtotime($transaction->created_at)) }}</p>
                 <p>{{ $transaction->member->name }}</p>
             </div>

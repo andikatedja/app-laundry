@@ -1,13 +1,8 @@
 @extends('admin.template.main')
 
-@section('css')
-    <!-- Ionicons -->
-    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-@endsection
-
 @section('main-content')
     <!-- Content Header (Page header) -->
-    <div class="content-header">
+    <div class="app-content-header">
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
@@ -17,37 +12,33 @@
         </div><!-- /.container-fluid -->
     </div>
     <!-- /.content-header -->
-    <div class="content">
+    <div class="app-content">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-6">
                     <!-- small box -->
-                    <div class="small-box bg-primary">
+                    <div class="small-box text-bg-primary">
                         <div class="inner">
                             <p>Jumlah Member</p>
 
                             <h3>{{ $membersCount }}</h3>
                         </div>
-                        <div class="icon">
-                            <i class="ion ion-ios-people"></i>
-                        </div>
+                        <i class="small-box-icon fa-solid fa-users"></i>
                         <a href="{{ route('admin.members.index') }}" class="small-box-footer">Lihat member <i
-                                class="fas fa-arrow-circle-right"></i></a>
+                                class="fa-solid fa-circle-arrow-right"></i></a>
                     </div>
                 </div>
                 <div class="col-6">
                     <!-- small box -->
-                    <div class="small-box bg-info">
+                    <div class="small-box text-bg-info">
                         <div class="inner">
                             <p>Jumlah Transaksi</p>
 
                             <h3>{{ $transactionsCount }}</h3>
                         </div>
-                        <div class="icon">
-                            <i class="ion ion-bag"></i>
-                        </div>
+                        <i class="small-box-icon fa-solid fa-bag-shopping"></i>
                         <a href="{{ route('admin.transactions.index') }}" class="small-box-footer">Lihat transaksi <i
-                                class="fas fa-arrow-circle-right"></i></a>
+                                class="fa-solid fa-circle-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -57,7 +48,7 @@
                         <div class="card-body">
                             <h3 class="mb-3">Transaksi Berjalan (Priority Service): </h3>
                             <table class="table">
-                                <thead class="thead-light">
+                                <thead class="table-light">
                                     <tr>
                                         <th>No</th>
                                         <th>Tanggal</th>
@@ -86,7 +77,7 @@
                         <div class="card-body">
                             <h3 class="mb-3">Transaksi Berjalan: </h3>
                             <table class="table">
-                                <thead class="thead-light">
+                                <thead class="table-light">
                                     <tr>
                                         <th>No</th>
                                         <th>Tanggal</th>

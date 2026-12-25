@@ -2,7 +2,7 @@
 
 @section('main-content')
     <!-- Content Header (Page header) -->
-    <div class="content-header">
+    <div class="app-content-header">
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
@@ -12,7 +12,7 @@
         </div><!-- /.container-fluid -->
     </div>
     <!-- /.content-header -->
-    <div class="content">
+    <div class="app-content">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-12">
@@ -20,12 +20,12 @@
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-10">
-                                    <img class="img-circle img-fit float-left" width="100" height="100"
+                                    <img class="rounded-circle img-fit float-start" width="100" height="100"
                                         src="{{ $user->getFileAsset() }}" alt="Foto Profil">
                                     <div class="member-content">
                                         <h2 class="m-0">{{ $user->name }}</h2>
                                         <p class="small m-0">ID Member: {{ $user->id }}</p>
-                                        <a href="{{ route('profile.index') }}" class="badge badge-primary badge-pill">Edit
+                                        <a href="{{ route('profile.index') }}" class="badge text-bg-primary rounded-pill">Edit
                                             Profil</a>
                                     </div>
                                 </div>
@@ -33,7 +33,7 @@
                                     <p class="small m-0">Poin</p>
                                     <h2 class="m-0">{{ $user->point }}</h2>
                                     <a href="{{ route('member.points.index') }}"
-                                        class="badge badge-primary badge-pill">Tukar
+                                        class="badge text-bg-primary rounded-pill">Tukar
                                         Poin</a>
                                 </div>
                             </div>
@@ -50,7 +50,7 @@
                         </div>
                         <div class="card-body">
                             <table class="table">
-                                <thead class="thead-light">
+                                <thead class="table-light">
                                     <tr>
                                         <th>No</th>
                                         <th>Tanggal</th>
@@ -72,7 +72,7 @@
                                             </td>
                                             <td>
                                                 <a href="{{ route('member.transactions.show', ['transaction' => $item->id]) }}"
-                                                    class="badge badge-primary">Lihat Detail ></a>
+                                                    class="badge text-bg-primary">Lihat Detail ></a>
                                             </td>
                                         </tr>
                                     @endforeach

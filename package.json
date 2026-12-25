@@ -10,7 +10,13 @@
         "dev": "vite"
     },
     "devDependencies": {
+        "@fortawesome/fontawesome-free": "^7.3.1",
+        "@popperjs/core": "^2.11.8",
+        "admin-lte": "^4.10.5",
+        "bootstrap": "^5.3.9",
         "concurrently": "^10.1.0",
+        "datatables.net-bs5": "^3.1.8",
+        "datatables.net-responsive-bs5": "^4.1.1",
         "laravel-vite-plugin": "^3.2",
         "vite": "^8.0.0"
     }

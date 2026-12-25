@@ -4,14 +4,12 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="transactionDetailModalLabel">Detail Transaksi</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <h5>ID Transaksi: <span id="id-transaksi-detail"></span></h5>
-                <table id="tbl-detail-transaksi" class="table dt-responsive nowrap" style="width: 100%">
-                    <thead class="thead-light">
+                <table id="tbl-detail-transaksi" class="table" style="width: 100%">
+                    <thead class="table-light">
                         <tr>
                             <th>No</th>
                             <th>Barang</th>
@@ -29,7 +27,7 @@
                 <h5>Dibayar: <span id="payment-amount"></span></h5>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>

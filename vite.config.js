@@ -8,6 +8,7 @@ export default defineConfig({
                 'resources/css/dashboard.css',
                 'resources/css/style.css',
                 'resources/js/app.js',
+                'resources/js/site.js',
             ],
             refresh: true,
         }),

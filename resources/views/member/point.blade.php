@@ -2,7 +2,7 @@
 
 @section('main-content')
     <!-- Content Header (Page header) -->
-    <div class="content-header">
+    <div class="app-content-header">
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
@@ -12,32 +12,11 @@
         </div><!-- /.container-fluid -->
     </div>
     <!-- /.content-header -->
-    <div class="content">
+    <div class="app-content">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-12">
-                    @if (session('error'))
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            {{ session('error') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @elseif (session('warning'))
-                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                            {{ session('warning') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @elseif (session('success'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            {{ session('success') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                    @endif
+                    <x-alert />
                     <div class="card">
                         <div class="card-body">
                             <h4>Poin Anda : {{ $user->point }}</h4>
@@ -49,7 +28,7 @@
                         <div class="card-body">
                             <h4>Tukarkan poin anda dengan voucher:</h4>
                             <table class="table">
-                                <thead class="thead-light">
+                                <thead class="table-light">
                                     <tr>
                                         <th>No</th>
                                         <th>Nama</th>
@@ -66,7 +45,7 @@
                                             <td>{{ $voucher->description }}</td>
                                             <td>{{ $voucher->point_need }}</td>
                                             <td><a href="{{ route('member.vouchers.store', ['voucher' => $voucher->id]) }}"
-                                                    class="badge badge-primary"
+                                                    class="badge text-bg-primary"
                                                     onclick="return confirm('Apakah anda yakin ingin menukar poin?')">Tukar</a>
                                             </td>
                                         </tr>
@@ -81,7 +60,7 @@
                         <div class="card-body">
                             <h4>Voucher yang anda miliki:</h4>
                             <table class="table">
-                                <thead class="thead-light">
+                                <thead class="table-light">
                                     <tr>
                                         <th>No</th>
                                         <th>Nama Voucher</th>
